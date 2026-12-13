@@ -81,9 +81,7 @@
 
         .header {
             padding: calc(12px + var(--safe-top)) 16px 8px;
-            background: var(--glass);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            background: var(--bg-primary); /* لون صريح بدل الشفافية */
             position: sticky; top: 0; z-index: 10;
             border-bottom: 1px solid var(--border);
         }
@@ -722,20 +720,26 @@
         /* ========== TOAST ========== */
         .toast {
             position: fixed;
-            top: calc(14px + var(--safe-top));
+            bottom: calc(90px + var(--safe-bottom));
             left: 50%;
-            transform: translateX(-50%) translateY(-120%);
+            transform: translateX(-50%) translateY(100px);
             background: var(--text-primary);
             color: var(--bg-secondary);
-            padding: 9px 18px;
-            border-radius: 20px;
-            font-size: 13.5px; font-weight: 600;
-            box-shadow: var(--shadow-md);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px; font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 300;
-            max-width: 90vw; text-align: center;
+            max-width: 90vw; 
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
         }
-        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.show { 
+            transform: translateX(-50%) translateY(0); 
+            opacity: 1;
+        }
 
         /* ========== EMPTY ========== */
         .empty-state {
